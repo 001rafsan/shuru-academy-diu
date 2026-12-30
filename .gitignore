@@ -1,0 +1,8 @@
+node_modules
+.next
+.next-check
+*.tsbuildinfo
+next-env.d.ts
+out
+middleware.off
+.env*

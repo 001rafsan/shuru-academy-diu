@@ -1,0 +1,8 @@
+// Takes the still pictures that stand in for the 3D objects until they are ready. Start the site first (npm run dev), then: node scripts/stills.mjs
+import { chromium } from "playwright-core"; import sharp from "sharp"; import fs from "node:fs";
+const at = process.env.AT ?? "http://localhost:3005", b = await chromium.launch({ channel: "chrome", args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] }), p = await (await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })).newPage(); fs.mkdirSync("public/still", { recursive: true });
+// Reads one drawn frame straight from the canvas, so the background stays clear
+const shot = async (key, out, w) => { await p.waitForFunction((k) => window[k], key, { timeout: 30000 }); await p.waitForTimeout(2500); const [d, cw, ch] = await p.evaluate((k) => { const s = window[k]; s.renderer.setPixelRatio(2); s.renderer.setSize(s.size.w, s.size.h, false); s.draw(); const c = s.renderer.domElement; return [c.toDataURL("image/png"), c.width, c.height]; }, key); await sharp(Buffer.from(d.split(",")[1], "base64")).resize(w).webp({ quality: 84, alphaQuality: 90 }).toFile(`public/still/${out}.webp`); console.log(out, cw, ch, Math.round(fs.statSync(`public/still/${out}.webp`).size / 1024), "KB"); };
+await p.goto(at, { waitUntil: "load" }); await shot("__shot", "flower", 1200);
+for (const c of ["cse-112", "mat-101", "cse-115", "eng-101"]) { await p.goto(`${at}/courses/${c}`, { waitUntil: "load" }); await shot("__glass", c, 900); }
+await p.goto(`${at}/sell`, { waitUntil: "load" }); await shot("__stall", "stall", 1100); await b.close();

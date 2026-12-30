@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
+@import "@fontsource-variable/anek-bangla/wght.css";
+
+@theme {
+  --color-ink: #0c1730;
+  --color-paper: #ffffff;
+  --color-mist: #f1f6fb;
+  --color-line: #dae4ee;
+  --color-muted: #4d5d74;
+  --color-blue: #0d5cc6;
+  --color-wash: #e5f0fc;
+  --color-sky: #cfe4f9;
+  --color-deep: #0a2f6b;
+  /* The yellow of a daffodil, and the orange of its cup */
+  --color-sun: #ffcb2e;
+  --color-cup: #f58a12;
+  --color-sale: #d42a22;
+  --color-ok: #0f6b48;
+  --font-sans: "Plus Jakarta Sans Variable", "Taka", "Anek Bangla Variable", "Helvetica Neue", Arial, sans-serif;
+  --ease-out-soft: cubic-bezier(.16, 1, .3, 1);
+}
+/* The taka sign is missing from most Latin fonts, so it comes from one file and always matches. */
+@font-face { font-family: "Taka"; src: url("../public/fonts/taka.woff2") format("woff2"); font-weight: 300 800; unicode-range: U+09F3; font-display: swap; }
+
+@layer base {
+  html { scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+  html.lenis { height: auto; } .lenis.lenis-smooth { scroll-behavior: auto !important; } .lenis.lenis-stopped { overflow: hidden; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; letter-spacing: -.008em; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-weight: 600; line-height: 1.06; letter-spacing: -.042em; text-wrap: balance; } h3 { letter-spacing: -.02em; line-height: 1.2; }
+  /* The second half of a heading is said softly. */
+  .thin { font-weight: 300; }
+  h1, h2, h3 { word-spacing: .05em; } html[lang="bn"] body { word-spacing: .1em; letter-spacing: 0; font-size: 17px; line-height: 1.6; } html[lang="bn"] :is(h1, h2, h3) { word-spacing: .12em; letter-spacing: 0; line-height: 1.2; }
+  button, input, select, textarea { word-spacing: inherit; } button, [role="button"], summary, label:has(input) { cursor: pointer; } button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; } ::selection { background: var(--color-sun); color: var(--color-ink); }
+  b, strong { font-weight: 650; } img { max-width: 100%; } p { text-wrap: pretty; }
+}
+@utility wrap { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: clamp(16px, 3.4vw, 48px); }
+@utility title-xl { font-size: clamp(2.3rem, 4.9vw, 4.6rem); }
+@utility title-lg { font-size: clamp(1.95rem, 3.5vw, 3.1rem); }
+@utility title-md { font-size: clamp(1.4rem, 2vw, 1.75rem); letter-spacing: -.032em; line-height: 1.15; }
+@utility num { font-variant-numeric: tabular-nums; }
+@utility noscroll { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility two { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+@utility one { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Buttons are pills with a colour that rises from the bottom edge on hover. */
+@utility btn {
+  position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 15.5px; line-height: 1; white-space: nowrap; border: 1px solid transparent; transition: color .3s, border-color .3s;
+  &::before { content: ""; position: absolute; z-index: -1; left: -15%; width: 130%; height: 260%; top: 100%; border-radius: 50%; background: var(--rise, var(--color-blue)); transition: top .55s var(--ease-out-soft); }
+  @media (hover: hover) { &:hover::before { top: -70%; } } &:disabled { opacity: .45; &::before { display: none; } } & svg { flex: none; }
+}
+@utility btn-ink { background: var(--color-ink); color: #fff; }
+@utility btn-line { border-color: #b4c1d1; background: #fff; color: var(--color-ink); --rise: var(--color-ink); @media (hover: hover) { &:hover:not(:disabled) { color: #fff; border-color: var(--color-ink); } } }
+@utility btn-white { background: #fff; color: var(--color-ink); --rise: var(--color-ink); @media (hover: hover) { &:hover:not(:disabled) { color: #fff; } } }
+@utility btn-glass { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .42); color: #fff; --rise: #fff; @media (hover: hover) { &:hover:not(:disabled) { color: var(--color-ink); border-color: #fff; } } }
+@utility btn-sun { background: var(--color-sun); color: var(--color-ink); --rise: #fff; }
+@utility btn-sm { min-height: 44px; padding-inline: 18px; font-size: 14.5px; }
+/* The main button: a dark pill that carries a round yellow arrow. On hover the yellow opens over the whole pill. */
+@utility capsule {
+  background: var(--color-ink); color: #fff; padding-left: 26px !important; padding-right: 64px !important;
+  &.btn::before { left: auto; right: 6px; top: 50%; width: 38px; height: 38px; margin-top: -19px; border-radius: 50%; background: var(--color-sun); transition: transform .6s var(--ease-out-soft); }
+  &.btn::after { content: ""; position: absolute; right: 6px; top: 50%; width: 38px; height: 38px; margin-top: -19px; background: #0c1730; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8.5 7H17v8.5'/%3E%3C/svg%3E") center / 18px no-repeat; transition: transform .45s var(--ease-out-soft); }
+  @media (hover: hover) { &:hover:not(:disabled) { color: var(--color-ink); &.btn::before { top: 50%; transform: scale(24); } &.btn::after { transform: translate(2px, -2px); } } }
+}
+@utility capsule-white { background: #fff; color: var(--color-ink); }
+@utility round { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; transition: background-color .2s, color .2s; @media (hover: hover) { &:hover { background: rgb(12 23 48 / .07); } } &:disabled { opacity: .3; } }
+@utility round-line { border: 1px solid #b4c1d1; background: #fff; @media (hover: hover) { &:hover { background: var(--color-ink); border-color: var(--color-ink); color: #fff; } } }
+/* A round arrow, as on the cards. */
+@utility go { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--color-sun); color: var(--color-ink); transition: background-color .25s, color .25s, transform .45s var(--ease-out-soft); .group:hover & { background: var(--color-ink); color: #fff; transform: rotate(45deg); } }
+@utility link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; @media (hover: hover) { &:hover { color: var(--color-blue); } } }
+@utility chip {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid #bfcbd9; font-size: 15px; font-weight: 550; white-space: nowrap; background: #fff; color: var(--color-ink); transition: border-color .2s, background-color .2s, color .2s;
+  @media (hover: hover) { &:hover { border-color: var(--color-ink); } } &[aria-pressed="true"], &[aria-selected="true"], &[aria-current="page"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+}
+@utility field {
+  width: 100%; min-height: 52px; border: 1px solid #a9b6c6; border-radius: 13px; padding: 0 16px; background: #fff; font-size: 16px; transition: border-color .15s;
+  &::placeholder { color: #64738a; } &:hover { border-color: #64738a; } &:focus { outline: 2px solid var(--color-blue); outline-offset: 0; border-color: transparent; } &[aria-invalid="true"] { border-color: var(--color-sale); }
+}
+/* The cool light a product stands in. */
+@utility tile { background: radial-gradient(120% 90% at 22% 0%, #fafcfe 0%, #ebf2f9 46%, #dae6f1 100%); }
+/* Frosted glass: only for a few panels, because blur is slow in long lists. */
+@utility frost { background: rgb(255 255 255 / .62); border: 1px solid rgb(255 255 255 / .78); backdrop-filter: blur(18px) saturate(1.25); }
+
+@layer components {
+  .pop { animation: pop .28s var(--ease-out-soft) both; } @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.985); } }
+  .sheet { animation: sheet .4s var(--ease-out-soft) both; } @keyframes sheet { from { transform: translateX(48px); opacity: 0; } }
+  .rise { animation: rise .7s var(--ease-out-soft) both; animation-delay: calc(var(--i, 0) * 40ms); } @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease-out-soft); } .fold > div { overflow: hidden; min-height: 0; visibility: hidden; transition: visibility .45s; } .fold[data-open="true"] { grid-template-rows: 1fr; } .fold[data-open="true"] > div { visibility: inherit; }
+  html[data-sheet] { overflow: clip; }
+
+  /* A row of product cards that moves by itself and can be pulled by hand (components/shop/Rail.tsx) */
+  .rail { overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none; } .rail:active { cursor: grabbing; }
+  .rail-track { display: flex; width: max-content; will-change: transform; }
+  .pic { transition: transform .6s var(--ease-out-soft); } @media (hover: hover) { .item:hover .pic { transform: scale(1.05); } }
+
+  /* The scrubber under a lesson */
+  input[type="range"] { appearance: none; width: 100%; height: 26px; background: transparent; cursor: pointer; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 5px; border-radius: 5px; background: linear-gradient(to right, var(--c1, var(--color-ink)) var(--v, 0%), var(--c2, var(--color-line)) var(--v, 0%)); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 17px; height: 17px; margin-top: -6px; border-radius: 50%; background: var(--c1, var(--color-ink)); }
+  input[type="range"]::-moz-range-track { height: 5px; border-radius: 5px; background: var(--c2, var(--color-line)); } input[type="range"]::-moz-range-progress { height: 5px; border-radius: 5px; background: var(--c1, var(--color-ink)); } input[type="range"]::-moz-range-thumb { width: 17px; height: 17px; border: 0; border-radius: 50%; background: var(--c1, var(--color-ink)); }
+
+  /* Ruled exercise paper */
+  .ruled { background-color: #fffef9; background-image: linear-gradient(90deg, transparent 43px, #f0a9a4 43px, #f0a9a4 44.5px, transparent 44.5px), repeating-linear-gradient(transparent 0 35px, #d5e2ee 35px 36px); }
+  .switch { position: relative; flex: none; width: 52px; height: 31px; appearance: none; border-radius: 30px; background: #aab7c7; transition: background-color .2s; cursor: pointer; }
+  .switch::after { content: ""; position: absolute; left: 4px; top: 4px; width: 23px; height: 23px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease-out-soft); } .switch:checked { background: var(--color-ok); } .switch:checked::after { transform: translateX(21px); }
+
+  /* A clear spring sky, painted with gradients only. */
+  .sky { background:
+    radial-gradient(44% 26% at 14% 78%, rgb(255 255 255 / .7), transparent 72%), radial-gradient(40% 28% at 90% 66%, rgb(255 255 255 / .62), transparent 70%), radial-gradient(30% 34% at 50% 40%, rgb(255 236 170 / .42), transparent 74%), radial-gradient(46% 46% at 78% 6%, rgb(20 84 172 / .55), transparent 76%),
+    linear-gradient(to bottom, #1f66b8 0%, #3380d2 36%, #77b2ea 62%, #cbe3f8 84%, #f2f8fe 100%); }
+  .sky-soft { background: radial-gradient(50% 60% at 84% 8%, rgb(173 211 246 / .75), transparent 72%), radial-gradient(46% 50% at 8% 90%, rgb(255 232 160 / .5), transparent 72%), linear-gradient(to bottom, #e9f3fd, #dcebfa 55%, #eff6fd); }
+  .sky-deep { background: radial-gradient(60% 80% at 82% 14%, #1a5fb4, transparent 70%), radial-gradient(46% 60% at 8% 104%, #c98a1c66, transparent 70%), linear-gradient(160deg, #0d3f8c, #0a2f6b 58%, #08234f); }
+
+  /* Home, first screen: two very large words with the flower standing between them. */
+  .hero-words { font-weight: 600; letter-spacing: -.062em; line-height: 1; font-size: clamp(3.4rem, 16.4vw, 6rem); }
+  .roller { display: inline-flex; overflow: clip; overflow-clip-margin: .16em; padding-inline: .02em .06em; }
+  .roll { display: inline-block; animation: roll .85s var(--ease-out-soft) both; animation-delay: calc(var(--i) * 30ms); } @keyframes roll { from { transform: translateY(70%) rotate(6deg); opacity: 0; } }
+  .hero-flower { position: relative; z-index: 0; margin: -22px auto -60px; width: min(118vw, 520px); left: 50%; translate: -50% 0; aspect-ratio: 1; }
+  html[lang="bn"] .hero-words { letter-spacing: -.03em; line-height: 1.25; }
+  @media (min-width: 1024px) {
+    .hero-words { position: absolute; inset-inline: 0; top: calc(76px + 4.5svh); display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap, 14vw); padding-inline: clamp(16px, 3.4vw, 48px); font-size: min(11.4vw, 21svh, 11.5rem); }
+    .hero-flower { position: absolute; left: 50%; top: 30px; width: min(100svh, 74vw); height: calc(100% - 30px); aspect-ratio: auto; margin: 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-delay: 0s !important; } }
+/* A4 notes: on the screen a sheet of paper, in print the page itself. */
+.sheet-paper { width: 794px; min-height: 1123px; margin-inline: auto; padding: 46px 52px; border-radius: 4px; box-shadow: 0 20px 60px -24px rgb(10 47 107 / .45); letter-spacing: -.005em; }
+@media print { @page { size: A4; margin: 0; } header, footer, .noprint { display: none !important; } html, body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; } .note-page { padding: 0; background: #fff; } .note-page > div { display: block; padding: 0; overflow: visible; } .sheet-paper { box-shadow: none; border-radius: 0; break-after: page; } .sheet-paper:last-child { break-after: auto; } }
+/* Every shop page stands under its own cloth. */
+.awning { height: 58px; background: repeating-linear-gradient(90deg, var(--dye) 0 46px, #fdf6e8 46px 92px); -webkit-mask: radial-gradient(23px at 50% calc(100% - 23px), #000 97%, transparent) 0 0 / 46px 100% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 22px) no-repeat; mask: radial-gradient(23px at 50% calc(100% - 23px), #000 97%, transparent) 0 0 / 46px 100% repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 22px) no-repeat; filter: drop-shadow(0 8px 10px rgb(12 23 48 / .22)); position: relative; }
+.awning::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgb(12 23 48 / .22), transparent 34%, transparent 60%, rgb(12 23 48 / .1)); }
