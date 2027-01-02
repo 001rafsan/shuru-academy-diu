@@ -6,7 +6,7 @@ import { base, cx } from "@/lib/base";
 import { courses, lesson, lessonHref, lessons } from "@/lib/courses";
 import { digits, local } from "@/lib/i18n";
 import { moreShops } from "@/lib/shops";
-import { kinds, type Kind } from "@/lib/site";
+import { awnings, kinds, type Kind } from "@/lib/site";
 import { photo } from "@/lib/photo";
 import { Loop } from "../learn/Stage";
 import { ShopIcon } from "../shop/ShopIcon";
@@ -14,7 +14,6 @@ import { Stall } from "../three/Stall";
 import { A } from "../ui/A";
 import { useLang } from "../ui/Lang";
 import { Title } from "../ui/Title";
-import { awnings } from "./Finder";
 /** One lesson, playing in the page, with what comes with it */
 export function LessonBanner({ c: cs, l: ls, flip }: { c: string; l: string; flip?: boolean }) {
   const { s } = useLang(), { c, l } = lesson(cs, ls)!;

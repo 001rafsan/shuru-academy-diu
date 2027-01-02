@@ -22,3 +22,5 @@ export const kinds: { id: Kind; name: B; line: B; pic: string }[] = [
 ];
 export type Kind = "gadgets" | "clothes" | "study" | "food" | "home" | "handmade" | "sports" | "care";
 export const kind = (id: string) => kinds.find((k) => k.id === id);
+/** Colours a shop owner can choose from */
+export const awnings: [string, B][] = [["#d42a22", ["Red", "লাল"]], ["#0d5cc6", ["Blue", "নীল"]], ["#0f6b48", ["Green", "সবুজ"]], ["#d9531e", ["Orange", "কমলা"]], ["#7a2e65", ["Plum", "বেগুনি"]], ["#0c1730", ["Navy", "নেভি"]]];

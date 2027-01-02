@@ -43,6 +43,8 @@ function veins() {
   for (let i = 0; i < 1800; i++) { x.fillStyle = r() > 0.5 ? "rgba(255,255,255,.07)" : "rgba(0,0,0,.07)"; x.fillRect(r() * w, r() * h, 1 + r() * 2, 2 + r() * 12); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
 }
+/** Where stems and leaves come together, out of sight behind the laptop */
+const ROOT = new THREE.Vector3(0.36, -4.3, -1.36);
 export type Flower = { group: THREE.Group; head: THREE.Group; side: THREE.Group; dispose: () => void };
 export function daffodil(): Flower {
   const trash: { dispose: () => void }[] = [], keep = <V extends { dispose: () => void }>(x: V) => { trash.push(x); return x; };
@@ -75,10 +77,10 @@ export function daffodil(): Flower {
   };
   const group = new THREE.Group(), whole = (dew: boolean, pose: [number, number], neck: [number, number, number][]) => { const g = new THREE.Group(), h = make(dew); h.rotation.set(pose[0], pose[1], 0, "YXZ"); g.add(h); const s = new THREE.Mesh(line(neck, (u) => 0.095 + 0.02 * u, "#7f9f38", "#3f7a34", 70), greenMat); s.castShadow = s.receiveShadow = true; g.add(s); return { g, h }; };
   const tail = (p: [number, number]) => { const e = new THREE.Euler(p[0], p[1], 0, "YXZ"), a = new THREE.Vector3(0, 0, -0.94).applyEuler(e), b = new THREE.Vector3(0, 0, -1.3).applyEuler(e); return [a, b]; };
-  const main: [number, number] = [0.06, -0.3], [a, b] = tail(main), one = whole(true, main, [[a.x, a.y, a.z], [b.x, b.y - 0.02, b.z], [b.x * 1.12, b.y - 0.42, b.z - 0.14], [b.x * 1.02, b.y - 1.3, b.z - 0.1], [b.x * 0.7, -4, b.z], [0.1, -7, b.z + 0.2]]); group.add(one.g);
-  const second: [number, number] = [0.2, 0.95], [c, d] = tail(second), two = whole(false, second, [[c.x, c.y, c.z], [d.x, d.y - 0.02, d.z], [d.x * 1.15, d.y - 0.4, d.z - 0.06], [d.x * 1.1, d.y - 1.4, d.z], [d.x * 0.6, -5, d.z + 0.2], [0.6, -8, d.z]]); two.g.scale.setScalar(0.62); two.g.position.set(1.75, -1.62, -1.5); group.add(two.g);
-  // Long leaves, folded along the middle
-  const blade = (seed: number, x: number, z: number, h: number, lean: number, w: number, turn: number) => { const r = rnd(seed), p = r() * 6, g = keep(sheet(50, 8, (u, v) => { const s = v * 2 - 1, W = w * pow(1 - u, 0.42) * (0.75 + 0.5 * u), t = turn * u; return [x + lean * pow(u, 1.8) + W * s * cos(t) + 0.03 * sin(u * 4 + p), -6 + h * u - abs(lean) * 0.35 * pow(u, 3), z + W * s * sin(t) - 0.3 * W * s * s + 0.16 * sin(u * 3 + p)]; }, (u, v) => mixc(mixc(col("#2f6b3c"), col("#6fa04a"), u), col("#9fc06a"), 0.25 * cos((v * 2 - 1) * 14) ** 2 * 0.6))), o = new THREE.Mesh(g, greenMat); o.castShadow = o.receiveShadow = true; group.add(o); };
-  blade(5, -0.95, -0.7, 5.7, -1.15, 0.155, 0.7); blade(17, -0.2, -1.8, 6, -0.35, 0.15, -0.5); blade(29, 1.05, -1.2, 5.3, 1.35, 0.15, -0.8); blade(41, 0.55, -2.2, 6.3, 0.3, 0.14, 0.6); blade(53, -1.5, -1.9, 4.9, -0.9, 0.13, 0.4);
+  const main: [number, number] = [0.06, -0.3], [a, b] = tail(main), one = whole(true, main, [[a.x, a.y, a.z], [b.x, b.y - 0.02, b.z], [b.x * 1.12, b.y - 0.42, b.z - 0.14], [b.x * 1.06, b.y - 1.5, b.z - 0.1], [ROOT.x + 0.04, ROOT.y - 0.3, ROOT.z]]); group.add(one.g);
+  const at: [number, number, number] = [1.62, -1.3, -0.7], second: [number, number] = [0.14, 0.5], [c, d] = tail(second), two = whole(false, second, [[c.x, c.y, c.z], [d.x, d.y - 0.02, d.z], [d.x * 1.15, d.y - 0.4, d.z - 0.06], ...([[1.36, -2.7, -1.36], [ROOT.x + 0.16, ROOT.y - 0.3, ROOT.z]] as const).map(([x, y, z]) => [(x - at[0]) / 0.66, (y - at[1]) / 0.66, (z - at[2]) / 0.66] as [number, number, number])]); two.g.scale.setScalar(0.66); two.g.position.set(...at); group.add(two.g);
+  // Long leaves, folded along the middle: they start close together and bend away from each other.
+  const blade = (seed: number, x: number, z: number, h: number, lean: number, w: number, turn: number, front = 0) => { const r = rnd(seed), p = r() * 6, g = keep(sheet(50, 8, (u, v) => { const s = v * 2 - 1, W = w * pow(1 - u, 0.42) * (0.75 + 0.5 * u), t = turn * u; return [ROOT.x + x + lean * pow(u, 1.9) + W * s * cos(t) + 0.03 * sin(u * 4 + p), ROOT.y - 0.3 + h * u - abs(lean) * 0.4 * pow(u, 3), ROOT.z + z + front * u * u + W * s * sin(t) - 0.3 * W * s * s + 0.1 * sin(u * 3 + p)]; }, (u, v) => mixc(mixc(col("#2f6b3c"), col("#6fa04a"), u), col("#9fc06a"), 0.25 * cos((v * 2 - 1) * 14) ** 2 * 0.6))), o = new THREE.Mesh(g, greenMat); o.castShadow = o.receiveShadow = true; group.add(o); };
+  blade(5, -0.3, 0.12, 4.2, -1.5, 0.16, 0.7); blade(17, -0.12, -0.24, 4.9, -0.5, 0.15, -0.5); blade(29, 0.34, 0.1, 4, 1.75, 0.16, -0.8, 0.3); blade(41, 0.2, -0.26, 5, 0.75, 0.15, 0.6); blade(53, 0.02, 0.3, 2.7, 0.62, 0.14, 0.4, 0.6);
   return { group, head: one.h, side: two.h, dispose: () => trash.forEach((x) => x.dispose()) };
 }
